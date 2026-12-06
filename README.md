@@ -1,4 +1,4 @@
 # bro3_bulk_unset_domestic
 ブラウザ三国志の内政官を一括解除or一括解除デッキ下げ
 
-<img width="760" height="539" alt="f5d0de3efafa28c685a472b439293800" src="https://github.com/user-attachments/assets/be26a1d0-d68d-4611-b2c4-804a3073b62a" />
+<img width="739" height="503" alt="8df16bc0623d9297c7441561dde43d83" src="https://github.com/user-attachments/assets/19e4a677-32da-4330-a516-210ce0209926" />
