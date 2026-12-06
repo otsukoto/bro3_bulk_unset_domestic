@@ -4,7 +4,7 @@
 // @include      https://*.3gokushi.jp/card/domestic_setting.php*
 // @include      http://*.3gokushi.jp/card/domestic_setting.php*
 // @description  内政設定画面の空白枠に「内政のみ一括解除」と「解除＋ファイル下げ」の2つのボタンを追加します
-// @version      1.2.0
+// @version      1.3.0
 // @grant        none
 // ==/UserScript==
 
@@ -23,6 +23,37 @@
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
+    // 標準UIに合わせたボタンスタイルを追加
+    function addStyles() {
+        const style = document.createElement('style');
+        style.textContent = `
+            .bro3-bulk-btn {
+                cursor: pointer;
+                background: linear-gradient(to bottom, #f7f7f7 0%, #e5e5e5 100%);
+                border: 1px solid #767676;
+                border-radius: 2px;
+                color: #000;
+                font-size: 11px;
+                font-weight: normal;
+                padding: 2px 6px;
+                line-height: 1.4;
+                font-family: inherit;
+            }
+            .bro3-bulk-btn:hover:not(:disabled) {
+                background: linear-gradient(to bottom, #eeeeee 0%, #dcdcdc 100%);
+                border-color: #555;
+            }
+            .bro3-bulk-btn:active:not(:disabled) {
+                background: #dcdcdc;
+            }
+            .bro3-bulk-btn:disabled {
+                opacity: 0.6;
+                cursor: default;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
     // 内政設定画面の「内政元選択」テーブルの空白セルにボタンを2つ配置
     function init() {
         const tables = document.querySelectorAll('table');
@@ -36,6 +67,8 @@
         }
         if (!targetTable) return;
 
+        addStyles();
+
         const wrapper = document.createElement('div');
         wrapper.id = 'bulk_drop_domestic_wrap';
         wrapper.style.cssText = 'text-align: center; padding: 2px;';
@@ -47,19 +80,19 @@
         const btnUnsetOnly = document.createElement('input');
         btnUnsetOnly.type = 'button';
         btnUnsetOnly.id = 'bulk_unset_only_btn';
-        btnUnsetOnly.value = '内政のみ一括解除';
-        btnUnsetOnly.style.cssText = 'cursor: pointer; background-color: #e6f2ff; border: 1px solid #0066cc; padding: 3px 6px; font-weight: bold; font-size: 11px;';
+        btnUnsetOnly.className = 'bro3-bulk-btn';
+        btnUnsetOnly.value = '内政のみ解除';
 
         // ボタン2：内政解除＋ファイルに下げる
         const btnDrop = document.createElement('input');
         btnDrop.type = 'button';
         btnDrop.id = 'bulk_drop_domestic_btn';
-        btnDrop.value = '解除＋ファイル下げ';
-        btnDrop.style.cssText = 'cursor: pointer; background-color: #ffe4e1; border: 1px solid #c00; padding: 3px 6px; font-weight: bold; font-size: 11px;';
+        btnDrop.className = 'bro3-bulk-btn';
+        btnDrop.value = '解除 / 下げる';
 
         const statusDiv = document.createElement('div');
         statusDiv.id = 'bulk_drop_domestic_status';
-        statusDiv.style.cssText = 'color: red; font-size: 11px; font-weight: bold; margin-top: 2px;';
+        statusDiv.style.cssText = 'color: #c00; font-size: 11px; font-weight: bold; margin-top: 2px;';
 
         btnRow.appendChild(btnUnsetOnly);
         btnRow.appendChild(btnDrop);
