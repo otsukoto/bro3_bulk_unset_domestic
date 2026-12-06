@@ -1,0 +1,2 @@
+# bro3_bulk_unset_domestic
+ブラウザ三国志の内政官を一括解除or一括解除デッキ下げ
