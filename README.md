@@ -1,5 +1,5 @@
 # bro3_bulk_unset_domestic
-ブラウザ三国志の内政官を一括解除or一括解除デッキ下げ
+ブラウザ三国志の内政官を一括解除or一括解除デッキ下げ  
 ※チェックボックスオンで確認メッセージを非表示  
 <img width="781" height="635" alt="11" src="https://github.com/user-attachments/assets/a0a0961e-959a-474e-8d0e-95193ec26211" />  
 
